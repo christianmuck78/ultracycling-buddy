@@ -905,7 +905,7 @@ function vpInitMap() {
     vpShowMe(); vpMapUpdate();
   }).catch(() => { $('vpMapNote').textContent = TX('Karte konnte nicht geladen werden. Die Liste unten geht trotzdem.', 'The map could not be loaded. The list below still works.'); });
 }
-function vpFitAhead(quiet) { if (!vpMap) return; const k0 = vpK0(), pts = routePts(k0, k0 + SET.vp.ahead); if (POS) pts.push([POS.lat, POS.lon]); vpMap.fitBounds(L.latLngBounds(pts), { padding: [24, 24], maxZoom: 15, animate: !quiet }); }
+function vpFitAhead(quiet) { if (!vpMap) return; const k0 = vpK0(), pts = routePts(k0, k0 + SET.vp.ahead); if (!pts.length) return; vpMap.fitBounds(L.latLngBounds(pts), { padding: [24, 24], maxZoom: 15, animate: !quiet }); }
 function vpMapUpdate(force) {
   if (!vpMap || !vpMap._loaded) return;
   const k0 = vpK0(), ra = routePts(k0, k0 + SET.vp.ahead);
