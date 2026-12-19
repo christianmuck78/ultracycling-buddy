@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tonttu Cycling</title>
-<meta name="theme-color" content="#1d2125">
+<meta name="tonttu-version" content="73">
+<meta name="theme-color" content="#060d1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css?v=26">
+<link rel="stylesheet" href="css/app.css?v=36">
 </head>
 <body>
 <div id="banner" class="wrap"></div>
@@ -24,9 +25,8 @@
       <div><div class="lab" data-en="vs. plan">zum Plan</div><div class="num" id="delta">–</div></div>
       <button type="button" id="shareBtn" aria-label="Standort und Strecke teilen" title="Standort teilen" data-en-aria-label="Share location and route" data-en-title="Share location"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>
     </div>
-    <div class="gpsrow"><button type="button" id="gpsBtn" data-en="GPS on">GPS an</button><span id="gpsInfo"></span><span id="tempNow"></span></div>
-    <div id="stale"></div>
-    <svg id="prof" role="img" aria-label="Höhenprofil der Strecke mit Schlafstopps und aktueller Position" data-en-aria-label="Elevation profile of the route with sleep stops and current position"></svg>
+    <div class="gpsrow"><button type="button" id="gpsBtn" data-en="GPS on">GPS an</button><span id="gpsInfo"></span><span id="gpsWarn"></span><span id="tempNow"></span></div>
+    <div class="profbox"><svg id="prof" role="img" aria-label="Höhenprofil der Strecke mit Schlafstopps und aktueller Position" data-en-aria-label="Elevation profile of the route with sleep stops and current position"></svg></div>
   </div>
 </header>
 <nav class="tabs" aria-label="Bereiche" data-en-aria-label="Sections"><div class="wrap" role="tablist" id="tabs"></div></nav>
@@ -40,7 +40,8 @@
       <button type="submit" id="send" aria-label="Senden" data-en-aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     </form>
     <p class="hint" id="askHint" data-en="Say or type e.g. “buffer”, “sleep stop”, “sleep earlier?”, “next bakery”, “km 812” or “2 gels”.">Sag oder tippe z. B. „Puffer“, „Schlafstopp“, „früher schlafen?“, „nächste Bäckerei“, „km 812“ oder „2 Gels“.</p>
-    <section id="ans" hidden aria-live="polite">
+    <section id="ans" class="photo" hidden aria-live="polite">
+      <button type="button" id="ansX" aria-label="Schließen und Ansage stoppen" data-en-aria-label="Close and stop announcement"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div id="ansT"></div><div class="num" id="ansBig"></div><div id="ansL"></div>
       <div class="row"><button type="button" id="again" data-en="Read again">Nochmal vorlesen</button><button type="button" id="hush" data-en="Stop">Stopp</button></div>
     </section>
@@ -50,7 +51,7 @@
 
 <!-- Fahrer -->
 <div class="wrap view" id="vRider" hidden>
-  <section class="nsum" aria-live="polite">
+  <section class="nsum photo" aria-live="polite">
     <div class="lab" id="nTitle" data-en="Energy balance">Energie-Bilanz</div>
     <div class="num" id="nBig">–</div>
     <div id="nNote" class="hint" style="margin-top:2px"></div>
@@ -79,7 +80,7 @@
 
 <!-- Verpflegung -->
 <div class="wrap view" id="vVp" hidden>
-  <section id="vpNext" aria-live="polite">
+  <section id="vpNext" class="photo" aria-live="polite">
     <div class="lab" id="vpNextT" data-en="Next refill">Nächste Verpflegung</div>
     <div class="num" id="vpNextBig">–</div>
     <p id="vpNextL"></p>
@@ -184,6 +185,7 @@
   <details class="box" id="newsBox"><summary data-en="What’s new in Tonttu Cycling">Neu in Tonttu Cycling <span class="newsdot" id="newsDot" hidden data-en="New">Neu</span></summary><div id="newsList"></div></details>
   </section>
   <p class="foot" data-en-html="Tonttu Cycling stores everything on this device only: routes, rider, food and the intervals.icu key. Maps: Esri, OpenStreetMap. Places and place search: © OpenStreetMap contributors, with service server powered by &lt;a href=&quot;https://www.geoapify.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Geoapify&lt;/a&gt;. Weather: Open-Meteo, with service server &lt;a href=&quot;https://api.met.no/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;MET Norway&lt;/a&gt; (CC BY 4.0).">Tonttu Cycling speichert alles nur auf diesem Gerät: Strecken, Fahrer, Verpflegung und den intervals.icu-Schlüssel. Karten: Esri, OpenStreetMap. Orte und Ortssuche: © OpenStreetMap-Mitwirkende, mit Dienst-Server Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a>. Wetter: Open-Meteo, mit Dienst-Server <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0).</p>
+  <p class="foot" id="appVer" style="margin-top:-10px"></p>
 </div>
 
 <!-- Einführung / neue Strecke -->
@@ -202,10 +204,10 @@
 <script src="js/test-codes.js?v=1"></script>
 <script src="js/license.js?v=14"></script>
 <script src="js/move.js?v=3"></script>
-<script src="js/news.js?v=7"></script>
+<script src="js/news.js?v=9"></script>
 <script src="js/core.js?v=22"></script>
 <script src="js/voice.js?v=18"></script>
-<script src="js/share.js?v=18"></script>
-<script src="js/app.js?v=31"></script>
+<script src="js/share.js?v=19"></script>
+<script src="js/app.js?v=36"></script>
 </body>
 </html>
