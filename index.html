@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tonttu Cycling</title>
-<meta name="tonttu-version" content="71">
+<meta name="tonttu-version" content="72">
 <meta name="theme-color" content="#060d1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css?v=34">
+<link rel="stylesheet" href="css/app.css?v=35">
 </head>
 <body>
 <div id="banner" class="wrap"></div>
@@ -41,6 +41,7 @@
     </form>
     <p class="hint" id="askHint" data-en="Say or type e.g. “buffer”, “sleep stop”, “sleep earlier?”, “next bakery”, “km 812” or “2 gels”.">Sag oder tippe z. B. „Puffer“, „Schlafstopp“, „früher schlafen?“, „nächste Bäckerei“, „km 812“ oder „2 Gels“.</p>
     <section id="ans" class="photo" hidden aria-live="polite">
+      <button type="button" id="ansX" aria-label="Schließen und Ansage stoppen" data-en-aria-label="Close and stop announcement"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div id="ansT"></div><div class="num" id="ansBig"></div><div id="ansL"></div>
       <div class="row"><button type="button" id="again" data-en="Read again">Nochmal vorlesen</button><button type="button" id="hush" data-en="Stop">Stopp</button></div>
     </section>
@@ -207,6 +208,6 @@
 <script src="js/core.js?v=22"></script>
 <script src="js/voice.js?v=18"></script>
 <script src="js/share.js?v=19"></script>
-<script src="js/app.js?v=35"></script>
+<script src="js/app.js?v=36"></script>
 </body>
 </html>

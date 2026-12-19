@@ -285,6 +285,8 @@ function run(text) {
 $('askForm').addEventListener('submit', e => { e.preventDefault(); run($('q').value); });
 $('again').addEventListener('click', () => { const t = SET.tts; SET.tts = true; say(lastSpeak); SET.tts = t; });
 $('hush').addEventListener('click', hush);
+// Kreuz oben rechts: Antwort schließen und Ansage unterbrechen
+$('ansX').addEventListener('click', () => { hush(); $('ans').hidden = true; document.querySelectorAll('#grid button.sel').forEach(b => b.classList.remove('sel')); });
 
 // Spracheingabe (Browser)
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
