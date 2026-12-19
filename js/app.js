@@ -149,7 +149,8 @@ function render() {
     el.textContent = Math.abs(d) < 5 * MIN ? TX('im Plan', 'on plan') : (d > 0 ? '+' : '−') + C.hhmm(d) + ' h';
     el.classList.add(d > 5 * MIN ? 'late' : d < -5 * MIN ? 'early' : 'x'); }
   const age = rc.kmT ? n - rc.kmT : 0;
-  $('stale').textContent = rc.km != null && age > 30 * MIN && !notStarted() ? TX(`Position von ${C.fmtClock(rc.kmT)}, vor ${C.dur(age)}.`, `Position from ${C.fmtClock(rc.kmT)}, ${C.dur(age)} ago.`) + (SET.gps ? TX(' GPS wartet auf Empfang.', ' GPS is waiting for a signal.') : TX(' GPS einschalten oder km sagen.', ' Switch on GPS or say the km.')) : '';
+  // Hinweis bei alter Position kurz neben dem GPS-Button statt als eigene rote Zeile
+  $('gpsWarn').textContent = rc.km != null && age > 30 * MIN && !notStarted() ? (SET.gps ? TX(`kein Empfang seit ${C.dur(age)}`, `no signal for ${C.dur(age)}`) : TX(`Position von vor ${C.dur(age)}`, `position from ${C.dur(age)} ago`)) : '';
   $('tempNow').textContent = rc.temps.length ? C.tmp(rc.temps[rc.temps.length - 1].T) : '';
   $('banner').textContent = SET.test.on ? TX('Testmodus: Uhrzeit ist vorgegeben', 'Test mode: the time is set by hand') : '';
   $('testOn').checked = !!SET.test.on;

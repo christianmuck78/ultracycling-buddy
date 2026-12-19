@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tonttu Cycling</title>
-<meta name="tonttu-version" content="70">
+<meta name="tonttu-version" content="71">
 <meta name="theme-color" content="#060d1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css?v=33">
+<link rel="stylesheet" href="css/app.css?v=34">
 </head>
 <body>
 <div id="banner" class="wrap"></div>
@@ -25,8 +25,7 @@
       <div><div class="lab" data-en="vs. plan">zum Plan</div><div class="num" id="delta">–</div></div>
       <button type="button" id="shareBtn" aria-label="Standort und Strecke teilen" title="Standort teilen" data-en-aria-label="Share location and route" data-en-title="Share location"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></button>
     </div>
-    <div class="gpsrow"><button type="button" id="gpsBtn" data-en="GPS on">GPS an</button><span id="gpsInfo"></span><span id="tempNow"></span></div>
-    <div id="stale"></div>
+    <div class="gpsrow"><button type="button" id="gpsBtn" data-en="GPS on">GPS an</button><span id="gpsInfo"></span><span id="gpsWarn"></span><span id="tempNow"></span></div>
     <div class="profbox"><svg id="prof" role="img" aria-label="Höhenprofil der Strecke mit Schlafstopps und aktueller Position" data-en-aria-label="Elevation profile of the route with sleep stops and current position"></svg></div>
   </div>
 </header>
@@ -208,6 +207,6 @@
 <script src="js/core.js?v=22"></script>
 <script src="js/voice.js?v=18"></script>
 <script src="js/share.js?v=19"></script>
-<script src="js/app.js?v=34"></script>
+<script src="js/app.js?v=35"></script>
 </body>
 </html>
