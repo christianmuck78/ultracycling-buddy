@@ -5,7 +5,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
 a{color:var(--red2)}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{background:#060d1f;border-bottom:1px solid var(--line)}
+header{background:#060d1f}
 header div,main,footer div{max-width:820px;margin:0 auto;padding:0 20px}
 header div{display:flex;align-items:center;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
